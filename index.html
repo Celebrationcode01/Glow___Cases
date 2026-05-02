@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glow Cases Jrz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFF0F5;
+      --ink: #4A3A3A;
+      --ink-soft: #A98B95;
+      --accent: #FF8FB1;
+      --accent-dim: rgba(255, 143, 177, 0.2);
+      --line: rgba(255, 143, 177, 0.15);
+      --white: #FFFFFF;
+      --rose-strong: #FF5C8A;
+      --rose-pale: #FFD6E0;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: var(--bg);
+      color: var(--ink);
+      cursor: none;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── CURSOR ── */
+    .cursor {
+      width: 8px;
+      height: 8px;
+      background: var(--ink);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    }
+
+    .cursor-ring {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease-out, width 0.3s, height 0.3s, opacity 0.3s;
+      opacity: 0.6;
+    }
+
+    body:hover .cursor {
+      opacity: 1;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 3.5rem;
+      background: rgba(255, 240, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--ink);
+      transition: color 0.3s;
+    }
+
+    .nav-logo:hover {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s ease;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      min-height: 100vh;
+      padding: 8rem 3.5rem;
+      position: relative;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      background-image: url('punto1.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      padding-top: 5vh;
+      padding-bottom: 5vh;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: 1;
+    }
+
+    #hero > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+      font-weight: 400;
+    }
+
+    .hero-title {
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      max-width: 16ch;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .hero-title .line-wrap {
+      overflow: hidden;
+    }
+
+    .hero-title .line {
+      color: var(--white) !important;
+      display: block;
+      opacity: 0;
+      transform: translateY(100%);
+      animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-title .line:nth-child(1) {
+      animation-delay: 0.5s;
+    }
+
+    .hero-title .line:nth-child(2) {
+      animation-delay: 0.65s;
+      font-style: italic;
+    }
+
+    .hero-title .line:nth-child(3) {
+      animation-delay: 0.8s;
+    }
+
+    .hero-sub {
+      margin-top: 2.5rem;
+      max-width: 42ch;
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.95);
+      opacity: 0;
+      animation: fadeUp 0.8s 1.1s forwards;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-cta {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.3s forwards;
+    }
+
+    .btn-primary {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--ink);
+      padding: 1rem 2.2rem;
+      text-decoration: none;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: var(--rose-strong);
+      border-color: var(--rose-strong);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-ghost {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.3s ease;
+      padding: 0.5rem;
+    }
+
+    .btn-ghost:hover {
+      color: var(--white);
+      gap: 1rem;
+    }
+
+    .btn-ghost span {
+      font-size: 1.1rem;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 3rem;
+      right: 3.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.6s forwards;
+    }
+
+    .hero-scroll::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: var(--accent);
+      animation: grow 1.5s 2s infinite alternate;
+    }
+
+    .hero-decor {
+      position: absolute;
+      top: 12rem;
+      right: 5%;
+      width: 280px;
+      height: 380px;
+      border: 1px solid var(--line);
+      opacity: 0;
+      animation: fadeIn 1.2s 0.8s forwards;
+      display: none;
+    }
+
+    .hero-decor::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: -20px;
+      bottom: -20px;
+      border: 1px solid var(--accent-dim);
+    }
+
+    .hero-number {
+      position: absolute;
+      top: 50%;
+      right: calc(5% + 280px + 2rem);
+      transform: translateY(-50%);
+      font-size: 12rem;
+      font-weight: 300;
+      color: var(--line);
+      letter-spacing: -0.05em;
+      line-height: 1;
+      opacity: 0;
+      animation: fadeIn 1s 1s forwards;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--line);
+      margin: 0 3.5rem;
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: scaleIn 1s ease forwards;
+      animation-play-state: paused;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      background: var(--white);
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 500;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .about-title {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.8rem;
+      color: var(--ink);
+    }
+
+    .about-title em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--ink-soft);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1.5px solid var(--line);
+    }
+
+    .stat-num {
+      font-size: 2.8rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-num span {
+      font-size: 1.4rem;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 0.6rem;
+      font-weight: 500;
+    }
+
+    .about-image {
+      position: relative;
+      height: 450px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-image-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #E8E0D0 0%, #D4C9B5 100%);
+      overflow: hidden;
+    }
+
+    .about-image-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-image-tag {
+      position: absolute;
+      bottom: -1.2rem;
+      left: -1.2rem;
+      background: var(--white);
+      padding: 1.2rem 1.8rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      box-shadow: var(--shadow-md);
+      font-weight: 500;
+    }
+
+    .about-image-tag strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    /* ── WORK ── */
+    #work {
+      background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+      color: #4A3A3A;
+    }
+
+    #work .section-label {
+      color: rgba(74, 58, 58, 0.7);
+    }
+
+    #work .section-label::before {
+      background: rgba(74, 58, 58, 0.5);
+    }
+
+    .work-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 5rem;
+      gap: 2rem;
+    }
+
+    .work-title {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--ink);
+      max-width: 18ch;
+      line-height: 1.1;
+    }
+
+    .work-title em {
+      color: var(--rose-strong);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    .project-card:hover {
+      background: rgba(200, 169, 106, 0.1);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .project-card:hover .project-arrow {
+      transform: translate(6px, -6px);
+      opacity: 1;
+    }
+
+    .project-card:hover .project-img {
+      transform: scale(1.05);
+    }
+
+    .project-img {
+      width: 100%;
+      height: auto;
+      overflow: hidden;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-img img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-arrow {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 1.4rem;
+      color: rgba(74, 58, 58, 0.6);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    /* ── SKILLS / DETAILS ── */
+    #skills {
+      background: var(--white);
+      padding: 8rem 3.5rem;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .detail-card {
+      background: linear-gradient(135deg, #FFF8FB 0%, #FFFBFD 100%);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .detail-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+      background: linear-gradient(135deg, #FFFAFC 0%, #FFFCFD 100%);
+    }
+
+    .detail-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .detail-card:hover .detail-icon {
+      transform: scale(1.15);
+    }
+
+    .detail-card h3 {
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      color: var(--ink);
+      letter-spacing: 0.3px;
+    }
+
+    .detail-card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      font-weight: 300;
+    }
+
+    /* ── FECHA ── */
+    #fecha {
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 3.5rem;
+    }
+
+    #fecha .section-label {
+      justify-content: center;
+    }
+
+    #fecha .about-title {
+      max-width: 28ch;
+      margin: 0 auto 1.5rem;
+    }
+
+    #fecha .about-text {
+      max-width: 55ch;
+      margin: 0 auto 3rem;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .countdown-number {
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      font-weight: 300;
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      background: linear-gradient(135deg, rgba(255, 143, 177, 0.1), rgba(255, 143, 177, 0.05));
+      padding: 1.5rem 2.5rem;
+      border-radius: 12px;
+      min-width: 120px;
+      text-align: center;
+      border: 1px solid var(--line);
+    }
+
+    .countdown-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-title {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+
+    .contact-title em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .contact-sub {
+      font-size: 1.1rem;
+      color: var(--ink-soft);
+      font-weight: 300;
+      max-width: 45ch;
+      line-height: 1.7;
+      margin-bottom: 3.5rem;
+    }
+
+    .location-cards {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+
+    .location-card {
+      background: rgba(255, 143, 177, 0.06);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 2.5rem;
+      flex: 1 1 280px;
+      max-width: 320px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .location-card:hover {
+      background: rgba(255, 143, 177, 0.1);
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .location-card h3 {
+      font-size: 1.3rem;
+      color: var(--ink);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    .location-card p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .location-card .btn-primary {
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.4);
+      padding: 3rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    footer span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      font-weight: 500;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes scaleIn {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes grow {
+      from {
+        height: 20px;
+        opacity: 0.4;
+      }
+      to {
+        height: 55px;
+        opacity: 1;
+      }
+    }
+
+    /* ── REVEAL ON SCROLL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav {
+        padding: 1.2rem 2rem;
+      }
+
+      section {
+        padding: 6rem 2rem;
+      }
+
+      .divider {
+        margin: 0 2rem;
+      }
+
+      #about {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-image {
+        height: 350px;
+      }
+
+      .work-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .countdown {
+        gap: 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-decor,
+      .hero-number {
+        display: none;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+      }
+
+      .location-cards {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .location-card {
+        flex: 1;
+        max-width: 100%;
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">GC.</a>
+    <ul class="nav-links">
+      <li><a href="#about">Nosotras</a></li>
+      <li><a href="#work">Novedades</a></li>
+      <li><a href="#skills">Detalles</a></li>
+      <li><a href="#fecha">Catálogo</a></li>
+      <li><a href="#contact">Pedidos</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">NUEVAS FUNDAS EN TENDENCIA DISPONIBLES ⭐️🍋‍🟩💕</p>
+    <h1 class="hero-title">
+      <div class="line-wrap"><span class="line">GLOW CASES</span></div>
+    </h1>
+    <p class="hero-sub">Explora los modelos aquí y pide el tuyo por Instagram 💌</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">Ver colección</a>
+      <a href="#contact" class="btn-ghost"><span>→</span> Pedir por Instagram</a>
+      <button id="musicBtn" class="btn-primary">Activar música</button>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div>
+      <p class="section-label reveal">Sobre Glow Cases</p>
+      <h2 class="about-title reveal reveal-delay-1">Fundas <em>que hablan de tu estilo! </em></h2>
+      <p class="about-text reveal reveal-delay-2">
+        En Glow Cases elegimos cada funda pensando en estilos reales:
+desde lo más minimal hasta lo más cute y llamativo.
+No es solo una funda… es ese detalle que hace que tu celular se vea diferente todos los días 💕
+
+      </p>
+      <p class="about-text reveal reveal-delay-3">
+       Cada diseño tiene algo especial: colores, texturas y detalles que hacen que resalte sin esfuerzo.
+Aquí no eliges cualquier funda. Si no, que eliges la que va contigo🪩
+      </p>
+      <div class="about-stats reveal reveal-delay-4">
+        <div>
+          <div class="stat-num">+<span>50</span></div>
+          <div class="stat-label">Modelos</div>
+        </div>
+        <div>
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Estilo</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-image reveal reveal-delay-2">
+      <div class="about-image-bg">
+        <img src="sesion1.jpg" alt="Glow Cases colección" />
+      </div>
+      <div class="about-image-tag">
+        <strong>#GlowCases</strong>
+        Cute&Trendy
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="work-header">
+      <div>
+        <p class="section-label reveal">Novedades</p>
+        <h2 class="work-title reveal reveal-delay-1">Fundas en <em>tendencia!</em></h2>
+      </div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-img">
+          <img src="img1.JPG" alt="Funda 1" />
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-img">
+          <img src="img2.JPG" alt="Funda 2" />
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-img">
+          <img src="img3.JPG" alt="Funda 3" />
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-img">
+          <img src="img4.JPG" alt="Funda 4" />
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-4">
+        <div class="project-img">
+          <img src="img5.JPG" alt="Funda 5" />
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-4">
+        <div class="project-img">
+          <img src="sesion2.jpg" alt="Funda 5" />
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+
+
+
+
+    </div>
+
+    
+  </section>
+
+  <!-- SKILLS / DETAILS -->
+  <section id="skills">
+    <p class="section-label reveal">Glow Cases</p>
+    <h2 class="about-title reveal reveal-delay-1" style="max-width: 28ch; margin-bottom: 2rem;">
+      Más que fundas, es <em>tu estilo diario!</em>
+    </h2>
+
+    <div class="details-grid">
+      <div class="detail-card reveal reveal-delay-1">
+        <div class="detail-icon">⭐️</div>
+        <h3>Diseños únicos</h3>
+        <p>Una selección de fundas pensadas para destacar y combinar con tu personalidad.</p>
+      </div>
+
+      <div class="detail-card reveal reveal-delay-2">
+        <div class="detail-icon">📱</div>
+        <h3>Detalles que resaltan</h3>
+        <p>Acabados, colores y estilos que hacen que tu celular no pase desapercibido.</p>
+      </div>
+
+      <div class="detail-card reveal reveal-delay-3">
+        <div class="detail-icon">🍋‍🟩</div>
+        <h3>Para cada estilo</h3>
+        <p>Desde lo minimalista hasta lo más cute, encuentra la funda que va contigo.</p>
+      </div>
+
+      <div class="detail-card reveal reveal-delay-4">
+        <div class="detail-icon">💕</div>
+        <h3>Perfectas para regalar</h3>
+        <p>Un detalle lindo y útil para sorprender a alguien especial.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FECHA -->
+<!-- FECHA / NOVEDADES -->
+<section id="fecha">
+  <p class="section-label reveal">Catálogo</p>
+  <h2 class="about-title reveal reveal-delay-1" style="text-align:center; max-width:28ch; margin:0 auto 0.8rem;">
+    Encuentra tu próxima <em>funda favorita!</em>
+  </h2>
+  <p class="about-text reveal reveal-delay-2" style="text-align:center; max-width:50ch; margin:0 auto 4rem;">
+    Disponibles en distintos tamaños de iPhone — revisa la compatibilidad en cada diseño.
+  </p>
+
+  <div class="projects-grid" id="novedadesGrid"></div>
+</section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label reveal">Contacto</p>
+    <h2 class="contact-title reveal reveal-delay-1">¿Lista para tener<br><em>tu funda ideal?</em></h2>
+    <p class="contact-sub reveal reveal-delay-2">Elige tu modelo favorito y escríbenos.
+Te ayudamos a conseguirla súper fácil 💌</p>
+
+    <div class="location-cards reveal reveal-delay-3">
+      <div class="location-card">
+        <h3>Haz tu pedido:</h3>
+        <p>Envíanos mensaje por Instagram con tu modelo favorito
+y te respondemos lo más rápido posible</p>
+        <a href="https://www.instagram.com/glow__cases_?igsh=MXZvcG54OTZmbWpzbg==" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Enviar mensaje
+        </a>
+      </div>
+
+      <div class="location-card">
+        <h3>¿Buscas otro modelo?</h3>
+        <p>Cuéntanos qué modelo de celular te gustaría que agreguemos</p>
+        <a href="https://forms.gle/BeERx3guLrJusaai8" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Encuesta de modelos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 Glow Cases — Todos los derechos reservados</span>
+    <span>Diseñado & Desarrollado con ♥</span>
+  </footer>
+
+  <!-- AUDIO -->
+  <audio id="bgMusic" loop>
+    <source src="song1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // CURSOR
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+    });
+
+    function animCursor() {
+      rx += (mx - rx) * 0.14;
+      ry += (my - ry) * 0.14;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animCursor);
+    }
+    animCursor();
+
+    document.querySelectorAll('a, button, .project-card').forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(2.5)';
+        ring.style.width = '56px';
+        ring.style.height = '56px';
+        ring.style.opacity = '0.4';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        ring.style.width = '32px';
+        ring.style.height = '32px';
+        ring.style.opacity = '0.6';
+      });
+    });
+
+    // SCROLL REVEAL
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // DIVIDER SCROLL
+    const divObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.style.animationPlayState = 'running';
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.divider').forEach((d) => {
+      d.style.animationPlayState = 'paused';
+      divObs.observe(d);
+    });
+
+    // NAV ACTIVE STATE
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach((s) => {
+        if (window.scrollY >= s.offsetTop - 120) {
+          current = s.getAttribute('id');
+        }
+      });
+      navLinks.forEach((a) => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--ink)' : '';
+      });
+    }, { passive: true });
+
+    // COUNTDOWN TIMER
+    function startCountdown() {
+      const launchDate = new Date('2026-05-01T12:00:00').getTime();
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const diff = launchDate - now;
+
+        if (diff > 0) {
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+          document.getElementById('days').textContent = days;
+          document.getElementById('hours').textContent = hours;
+          document.getElementById('minutes').textContent = minutes;
+          document.getElementById('seconds').textContent = seconds;
+        }
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    }
+
+    // MUSIC CONTROL
+    document.addEventListener('DOMContentLoaded', function () {
+      startCountdown();
+
+      const audio = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicBtn');
+
+      if (audio && btn) {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+
+          if (audio.paused) {
+            audio.volume = 0.5;
+            audio.play().catch((err) => console.error('Error al reproducir:', err));
+            btn.textContent = '⏸ Pausar música';
+          } else {
+            audio.pause();
+            btn.textContent = '🎵 Activar música';
+          }
+        });
+      }
+    });
+
+// NOVEDADES GRID
+document.addEventListener('DOMContentLoaded', function () {
+  const fundas = [
+    { img:"1.jpg", name:"Estrellas doradas", sub:"Sutil, luminosa y delicada",
+      models:[{l:"iPhone 16 Pro Max",s:"available"},{l:"iPhone 16 Pro",s:"available"},{l:"iPhone 16",s:"out"},{l:"iPhone 15",s:"out"},{l:"iPhone 14",s:"out"}]},
+    { img:"2.jpg", name:"Puntos nocturnos", sub:"Clásico con un toque moderno",
+      models:[{l:"iPhone 16 Pro Max",s:"out"},{l:"iPhone 16 Pro",s:"available"},{l:"iPhone 17 Pro",s:"available"},{l:"iPhone 15 Pro",s:"out"},{l:"iPhone 14 Pro",s:"out"},{l:"iPhone 13",s:"out"}]},
+    { img:"3.jpg", name:"Brillo oscuro", sub:"Elegancia con brillo discreto",
+      models:[{l:"iPhone 17 Pro",s:"out"},{l:"iPhone 17 Pro Max",s:"available"},{l:"iPhone 16 Pro",s:"out"},{l:"iPhone 16",s:"available"},{l:"iPhone 15",s:"out"},{l:"iPhone 14",s:"out"}]},
+    { img:"4.jpg", name:"Tonos suaves", sub:"Minimalismo que combina con todo",
+      models:[{l:"iPhone 16 Pro ",s:"available"},{l:"iPhone 17 Pro Max",s:"available"},{l:"iPhone 15",s:"out"},{l:"iPhone 14 Pro Max",s:"available"},{l:"iPhone 13",s:"out"}]},
+    { img:"5.jpg", name:"Rosa con puntos", sub:"Dulce, ligera y femenina",
+      models:[{l:"iPhone 16 Pro Max",s:"out"},{l:"iPhone 16 Pro",s:"available"},{l:"iPhone 17",s:"available"},{l:"iPhone 17 Pro Max",s:"available"},{l:"iPhone 13",s:"out"}]},
+    { img:"6.jpg", name:"Esencia desierto", sub:"Inspirado en lo natural",
+      models:[{l:"iPhone 16 Pro ",s:"available"},{l:"iPhone 17 Pro",s:"available"},{l:"iPhone 15 Pro",s:"out"},{l:"iPhone 14",s:"out"},{l:"iPhone 13",s:"out"}]},
+      
+  ];
+
+  const tagColor  = {available:'rgba(180,255,0,0.15)', limited:'rgba(255,180,80,0.12)', out:'rgba(200,200,200,0.12)'};
+  const tagBorder = {available:'rgba(180,255,0,0.15)',  limited:'rgba(255,180,80,0.4)',  out:'rgba(200,200,200,0.3)'};
+  const tagText   = {available:'#4A3A3A', limited:'#7a5c20', out:'#bbb'};
+
+  const ng = document.getElementById('novedadesGrid');
+
+  fundas.forEach(f => {
+    const tags = f.models.map(m =>
+      `<span style="font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.07em;padding:0.28rem 0.6rem;border-radius:6px;border:1px solid ${tagBorder[m.s]};background:${tagColor[m.s]};color:${tagText[m.s]}">${m.l}</span>`
+    ).join('');
+
+    const card = document.createElement('div');
+    card.className = 'project-card reveal';
+    card.innerHTML = `
+      <div class="project-img"><img src="${f.img}" alt="${f.name}" /></div>
+      <div style="padding:1.4rem 1.5rem 1.5rem;">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:#4A3A3A;margin-bottom:0.25rem;">${f.name}</p>
+        <p style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:#A98B95;margin-bottom:1rem;">${f.sub}</p>
+        <div style="height:1px;background:rgba(255,143,177,0.15);margin-bottom:1rem;"></div>
+        <p style="font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:#A98B95;margin-bottom:0.7rem;">Compatibilidad</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">${tags}</div>
+      </div>`;
+
+    ng.appendChild(card);
+    observer.observe(card);  // ← registra cada tarjeta en el scroll reveal
+  });
+});
+
+
+
+
+    
+  </script>
+
+</body>
+</html>
